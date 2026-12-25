@@ -2,50 +2,160 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple personal profile and personality page.">
+  <title>My Personality Profile</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 20px;
-      display: grid; place-items: center;
-      font-family: Arial, sans-serif; color: #1c2540;
-      background: linear-gradient(135deg, #eef2ff, #dbe7ff);
-    }
-    form {
-      width: 100%; max-width: 440px; background: #fff;
-      padding: 30px; border-radius: 18px;
-      box-shadow: 0 12px 35px rgba(20, 40, 90, 0.15);
-    }
-    h1 { margin: 0 0 8px; font-size: 27px; }
-    p { margin: 0; color: #64708a; }
-    label { display: block; margin: 16px 0 6px; font-weight: bold; }
-    input {
-      width: 100%; padding: 13px 14px; font-size: 16px;
-      border: 1px solid #cbd3e3; border-radius: 9px;
-    }
-    button {
-      width: 100%; margin-top: 22px; padding: 14px;
-      border: 0; border-radius: 9px; background: #3867e8;
-      color: #fff; font-size: 16px; font-weight: bold;
-    }
+    :root { --navy:#14213d; --blue:#2563eb; --purple:#7c3aed; --ink:#182235; --muted:#64748b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, sans-serif; color:var(--ink); background:#f3f6ff; }
+    header { background:linear-gradient(120deg,var(--navy),#283e75); color:white; padding:18px 7%; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:20px; }
+    .logo { width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg,#fbbf24,#f97316); color:#14213d; font-size:23px; box-shadow:0 5px 16px #0003; }
+    nav a { color:white; text-decoration:none; margin-left:18px; font-size:14px; }
+    .hero { min-height:310px; padding:55px 8%; color:white; display:flex; align-items:center; background:linear-gradient(90deg,#101c36eF,#182c4bb0),url('https://images.unsplash.com/photo-1497250681960-ef046c08a56b?auto=format&fit=crop&w=1600&q=85') center/cover; }
+    .hero h1 { font-size:clamp(32px,5vw,54px); margin:0 0 12px; }
+    .hero p { max-width:580px; line-height:1.7; color:#e5eaf7; }
+    .ticker { overflow:hidden; white-space:nowrap; background:#fff; color:#5632a8; padding:13px 0; font-weight:700; border-bottom:1px solid #e5e7eb; }
+    .ticker span { display:inline-block; padding-left:100%; animation:move 22s linear infinite; }
+    @keyframes move { from{transform:translateX(0)} to{transform:translateX(-100%)} }
+    main { width:min(1000px,92%); margin:34px auto 60px; }
+    .intro { text-align:center; margin-bottom:25px; }
+    .intro h2 { margin-bottom:8px; font-size:28px; }
+    .intro p { color:var(--muted); }
+    .panel { background:white; padding:25px; border-radius:20px; box-shadow:0 12px 35px #1e3a8a12; margin:20px 0; }
+    .panel h3 { margin-top:0; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    label { display:block; font-weight:700; font-size:14px; margin:12px 0 7px; }
+    input, textarea, select { width:100%; padding:12px 13px; border:1px solid #d5dbea; border-radius:10px; font:inherit; background:#fff; }
+    textarea { min-height:90px; resize:vertical; }
+    input:focus,textarea:focus,select:focus { outline:2px solid #a5bfff; border-color:var(--blue); }
+    .photo-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    .preview { width:112px; height:112px; border-radius:50%; object-fit:cover; background:#e9edfa; border:4px solid #e8eaff; }
+    .hint { color:var(--muted); font-size:13px; }
+    .question { padding:14px 0; border-bottom:1px solid #edf0f6; }
+    .question:last-child { border:0; }
+    .choices { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .choices label { margin:0; font-weight:400; border:1px solid #dce2ef; border-radius:12px; padding:10px 13px; cursor:pointer; }
+    .choices input { width:auto; margin-right:6px; }
+    button { background:linear-gradient(110deg,var(--blue),var(--purple)); color:white; border:0; border-radius:12px; padding:13px 20px; font-weight:700; cursor:pointer; margin-top:16px; }
+    button:hover { filter:brightness(1.08); }
+    #result { display:none; margin-top:16px; padding:16px; border-radius:12px; background:#f0edff; line-height:1.6; }
+    footer { text-align:center; background:#14213d; color:#dbe4f5; padding:24px; font-size:13px; }
+    @media(max-width:650px) { header { padding:15px 5%; } nav { display:none; } .grid { grid-template-columns:1fr; } .hero { padding:42px 6%; } .panel { padding:19px; } }
   </style>
 </head>
 <body>
-  <form action="https://formspree.io/f/xjyrjygv" method="post">
-    <h1>Contact Us</h1>
-    <p>Please fill in your details.</p>
+  <header>
+    <div class="brand"><div class="logo">✦</div><span>MY PROFILE</span></div>
+    <nav><a href="#about">About</a><a href="#personality">Personality</a></nav>
+  </header>
 
-    <label for="name">Name</label>
-    <input id="name" type="text" name="name" required>
+  <section class="hero">
+    <div>
+      <h1>Show the world<br>your personality.</h1>
+      <p>Create a simple personal profile, choose your own photo, and answer a few fun questions to discover your style.</p>
+    </div>
+  </section>
 
-    <label for="phone">Phone</label>
-    <input id="phone" type="tel" name="phone" required>
+  <div class="ticker"><span>✦ Be yourself. Keep learning. Stay curious. Make every day count. ✦ Believe in your ideas and keep moving forward. ✦</span></div>
 
-    <label for="email">Email</label>
-    <input id="email" type="email" name="email" required>
+  <main>
+    <div class="intro" id="about">
+      <h2>Your personal space</h2>
+      <p>Fill in your details and make this page your own.</p>
+    </div>
 
-    <button type="submit">Submit</button>
-  </form>
+    <form id="profileForm" class="panel" action="https://formspree.io/f/xjyrjygv" method="POST">
+      <h3>Profile information</h3>
+      <p class="hint">When you submit, the information you enter below will be sent to the website owner's Formspree account. Only share information you are comfortable sharing. Do not enter passwords, private addresses, or other sensitive information.</p>
+      <div class="photo-row">
+        <img id="photoPreview" class="preview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Profile photo preview">
+        <div>
+          <label for="photo">Choose a photo from your device</label>
+          <input id="photo" type="file" accept="image/*">
+          <p class="hint">Your selected photo is only previewed on this page; this form does not upload the photo.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" required></div>
+        <div><label for="email">Email (optional)</label><input id="email" name="email" type="email" placeholder="you@example.com"></div>
+      </div>
+      <label for="bio">A little about yourself</label>
+      <textarea id="bio" name="about" placeholder="Write a few lines about your interests..."></textarea>
+      <div id="personality">
+        <h3 style="margin-top:28px">Fun personality questions</h3>
+        <p class="hint">Choose one answer for each question. This is just for entertainment.</p>
+
+        <div class="question"><strong>1. When you have free time, what sounds best?</strong>
+          <div class="choices">
+            <label><input type="radio" name="personality_q1" value="creative" required> Make or create something</label>
+            <label><input type="radio" name="personality_q1" value="social"> Spend time with people</label>
+            <label><input type="radio" name="personality_q1" value="curious"> Explore something new</label>
+            <label><input type="radio" name="personality_q1" value="calm"> Enjoy a quiet moment</label>
+          </div>
+        </div>
+        <div class="question"><strong>2. In a group project, you usually like to...</strong>
+          <div class="choices">
+            <label><input type="radio" name="personality_q2" value="creative" required> Bring fresh ideas</label>
+            <label><input type="radio" name="personality_q2" value="social"> Keep everyone connected</label>
+            <label><input type="radio" name="personality_q2" value="curious"> Research and solve problems</label>
+            <label><input type="radio" name="personality_q2" value="calm"> Organize the details</label>
+          </div>
+        </div>
+        <div class="question"><strong>3. Which activity would you try first?</strong>
+          <div class="choices">
+            <label><input type="radio" name="personality_q3" value="creative" required> Photography or art</label>
+            <label><input type="radio" name="personality_q3" value="social"> A team game</label>
+            <label><input type="radio" name="personality_q3" value="curious"> A science or tech project</label>
+            <label><input type="radio" name="personality_q3" value="calm"> Reading or gardening</label>
+          </div>
+        </div>
+      </div>
+      <button type="submit">Create my profile</button>
+      <div id="result" role="status"></div>
+    </form>
+  </main>
+
+  <footer>Made with creativity ✦ Your profile stays on this device unless you choose to share it.</footer>
+
+  <script>
+    const photoInput = document.getElementById('photo');
+    const preview = document.getElementById('photoPreview');
+
+    photoInput.addEventListener('change', function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert('Please choose an image file.');
+        this.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = event => { preview.src = event.target.result; };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', function (event) {
+      const name = document.getElementById('name').value.trim() || 'Friend';
+      const answers = [...document.querySelectorAll('input[type="radio"]:checked')].map(el => el.value);
+      if (answers.length !== 3) {
+        alert('Please answer all three personality questions.');
+        return;
+      }
+      const counts = {};
+      answers.forEach(answer => counts[answer] = (counts[answer] || 0) + 1);
+      const top = Object.keys(counts).sort((a,b) => counts[b] - counts[a])[0];
+      const descriptions = {
+        creative: 'You enjoy imagination, ideas, and making things your own.',
+        social: 'You enjoy teamwork, connection, and sharing experiences.',
+        curious: 'You like exploring, learning, and finding how things work.',
+        calm: 'You appreciate thoughtful choices, balance, and peaceful moments.'
+      };
+      const result = document.getElementById('result');
+      result.textContent = `Nice work, ${name}! Your fun profile result: ${descriptions[top]}`;
+      result.style.display = 'block';
+    });
+  </script>
 </body>
 </html>
